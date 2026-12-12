@@ -30,9 +30,9 @@
 <main>
   <p class="muted"><a href="./">&larr; DocReadex</a></p>
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: November 14, 2026</p>
+  <p class="muted">Last updated: December 12, 2026</p>
 
-  <p>This Privacy Policy explains how DocReadex: PDF &amp; Office Viewer ("we", "our", or "the app") handles your information. DocReadex is a brand name of Ghanshyam Dhanore, an individual developer (not a registered company). We take your privacy seriously and have designed this application to operate entirely on-device.</p>
+  <p>This Privacy Policy explains how DocReadex: PDF &amp; Office Viewer ("we", "our", or "the app") handles your information. DocReadex is developed by Shyam Dev, an individual developer (not a registered company). We take your privacy seriously and have designed this application to operate entirely on-device.</p>
 
   <h2>1. Information We Collect</h2>
   <p>DocReadex does <strong>NOT</strong> collect, store, transmit, or share any personal data. Specifically:</p>
@@ -46,7 +46,7 @@
 
   <h2>2. Permissions Used</h2>
   <p>The app asks for one device permission, and only to provide its core functionality:</p>
-  <div class="perm"><strong>Camera</strong>Used only when you tap "Take a Photo" in the document scanner or the Images to PDF tool to capture a picture. Photos are saved on your device only; nothing is sent to any server.</div>
+  <div class="perm"><strong>Camera</strong>Used only when you take a photo in the document scanner, the ID card or Images to PDF tools, or when you scan a QR code or barcode. Photos are saved on your device only; nothing is sent to any server.</div>
   <p>The app does not ask for any other permission. In particular:</p>
   <div class="perm"><strong>Photos and gallery: no permission</strong>When you choose a photo from your gallery in the document scanner or the Images to PDF tool, Android's own photo picker opens. The app receives only the photos you choose, processes them on-device, and never uploads or shares them.</div>
   <div class="perm"><strong>Files and storage: no permission on Android 10 and newer</strong>Documents (PDF, DOCX, XLSX, PPTX, TXT, images) are opened through Android's file picker, which gives the app access only to the files you select. PDFs and pictures you create are saved to the DocReadex folder inside your device's Download folder. On Android 9 and older, the app asks for the legacy storage write permission, used only to save those files. No files are accessed without your explicit action.</div>
@@ -55,11 +55,14 @@
   <p>The only data saved by the app on your device is:</p>
   <ul>
     <li>A list of recently opened file paths, stored in the app's local SharedPreferences solely to display your recent files list. This data never leaves your device.</li>
-    <li>PDF files you create are saved to the DocReadex folder inside your device's Download folder. You have full control over these files at all times.</li>
+    <li>Your settings (theme, page size, file names and the date stamp for scans), stored in the app's local SharedPreferences.</li>
+    <li>Signatures you save (up to 5), stored as pictures in the app's private folder. They are never shared, and they are deleted when you uninstall the app.</li>
+    <li>PDFs and pictures you create are saved to the DocReadex folder inside your device's Download folder. You have full control over these files at all times.</li>
   </ul>
 
   <h2>4. Third-Party Services</h2>
   <p>DocReadex does not integrate any third-party services, APIs, cloud platforms, or SDKs that transmit data off your device. The app functions fully offline.</p>
+  <p>Text recognition and the QR code scanner use Google ML Kit, a library that runs on your device. The app has no internet permission, so ML Kit cannot send anything from it.</p>
   <p>Nothing is uploaded by the app. A file leaves your device only when you tap Share and pick another app to receive it, and then that app's own privacy policy applies. The email and Instagram links on the About page open in other apps you already have.</p>
 
   <h2>5. Children's Privacy</h2>
@@ -69,12 +72,12 @@
   <p>We may update this Privacy Policy from time to time. Any changes will be reflected in the updated date at the top of this page. If a change is material, we will tell you in the app or on the app's store listing.</p>
 
   <h2>7. Contact Us</h2>
-  <p>If you have questions about this Privacy Policy, please contact Ghanshyam Dhanore (DocReadex) at:</p>
+  <p>If you have questions about this Privacy Policy, please contact Shyam Dev (DocReadex) at:</p>
   <p><a href="mailto:docreadex@gmail.com">docreadex@gmail.com</a></p>
 
   <footer>
     <a href="./">Home</a> &middot; <a href="terms.html">Terms of Use</a><br>
-    &copy; 2025&ndash;2026 Ghanshyam Dhanore (DocReadex). All rights reserved.
+    &copy; 2025&ndash;2026 Shyam Dev (DocReadex). All rights reserved.
   </footer>
 </main>
 </body>
