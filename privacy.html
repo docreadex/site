@@ -30,7 +30,7 @@
 <main>
   <p class="muted"><a href="./">&larr; DocReadex</a></p>
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: December 12, 2026</p>
+  <p class="muted">Last updated: December 19, 2026</p>
 
   <p>This Privacy Policy explains how DocReadex: PDF &amp; Office Viewer ("we", "our", or "the app") handles your information. DocReadex is developed by Shyam Dev, an individual developer (not a registered company). We take your privacy seriously and have designed this application to operate entirely on-device.</p>
 
@@ -50,20 +50,23 @@
   <p>The app does not ask for any other permission. In particular:</p>
   <div class="perm"><strong>Photos and gallery: no permission</strong>When you choose a photo from your gallery in the document scanner or the Images to PDF tool, Android's own photo picker opens. The app receives only the photos you choose, processes them on-device, and never uploads or shares them.</div>
   <div class="perm"><strong>Files and storage: no permission on Android 10 and newer</strong>Documents (PDF, DOCX, XLSX, PPTX, TXT, images) are opened through Android's file picker, which gives the app access only to the files you select. PDFs and pictures you create are saved to the DocReadex folder inside your device's Download folder. On Android 9 and older, the app asks for the legacy storage write permission, used only to save those files. No files are accessed without your explicit action.</div>
+  <div class="perm"><strong>DocReadex folder access: optional, only if you choose it</strong>On Android 10 and newer, Android hides from the app the files that other apps (or the phone's own Save As and Print screens) put in the Download/DocReadex folder. If you want those files to show in the app's Files tab, the app explains why and then opens Android's own folder picker, where you choose the DocReadex folder and tap Allow. This access covers that one folder only. The app uses it to list those files and make them its own (same name, date and content) so you can open, rename, move or delete them. You can say no, and you can withdraw the access at any time in your phone's settings; the rest of the app works the same.</div>
 
   <h2>3. Local Data Storage</h2>
   <p>The only data saved by the app on your device is:</p>
   <ul>
-    <li>A list of recently opened file paths, stored in the app's local SharedPreferences solely to display your recent files list. This data never leaves your device.</li>
-    <li>Your settings (theme, page size, file names and the date stamp for scans), stored in the app's local SharedPreferences.</li>
+    <li>A list of recently opened files (path, name and the folder they came from), stored in the app's local SharedPreferences solely to display your Recent files list. You can remove one file or clear the whole list at any time.</li>
+    <li>A list of the files you star, stored the same way solely to show them under Starred on the home screen. Unstarring a file, or deleting it in the app, removes it from the list.</li>
+    <li>Your settings (theme, icon style, list or grid view in Files, page size, how new files are named and the date stamp for scans), stored in the app's local SharedPreferences.</li>
     <li>Signatures you save (up to 5), stored as pictures in the app's private folder. They are never shared, and they are deleted when you uninstall the app.</li>
-    <li>PDFs and pictures you create are saved to the DocReadex folder inside your device's Download folder. You have full control over these files at all times.</li>
+    <li>PDFs and pictures you create, and copies you save into the app's Files, are saved to the DocReadex folder inside your device's Download folder, in sub-folders you make if you wish. You have full control over these files at all times: you can rename, move, share or delete them in the app or in any file manager. Uninstalling the app does not delete them.</li>
+    <li>Temporary copies of files opened from other apps (for example from WhatsApp or email) are kept in the app's private cache so they can be shown. Android may clear them at any time, and they are deleted when you uninstall the app.</li>
   </ul>
 
   <h2>4. Third-Party Services</h2>
   <p>DocReadex does not integrate any third-party services, APIs, cloud platforms, or SDKs that transmit data off your device. The app functions fully offline.</p>
   <p>Text recognition and the QR code scanner use Google ML Kit, a library that runs on your device. The app has no internet permission, so ML Kit cannot send anything from it.</p>
-  <p>Nothing is uploaded by the app. A file leaves your device only when you tap Share and pick another app to receive it, and then that app's own privacy policy applies. The email and Instagram links on the About page open in other apps you already have.</p>
+  <p>Nothing is uploaded by the app. A file leaves your device only when you tap Share and pick another app to receive it, and then that app's own privacy policy applies. The email and Instagram links on the About page, and Send feedback, Rate DocReadex and Recommend to a friend in Settings, open other apps you already have (your email app, Google Play or the share screen); nothing is sent unless you choose to send it there.</p>
 
   <h2>5. Children's Privacy</h2>
   <p>This app is not directed at children, and it does not knowingly collect information from anyone, including children. No personal data is collected at all.</p>

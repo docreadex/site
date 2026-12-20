@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DocReadex: PDF &amp; Office Viewer</title>
-  <meta name="description" content="DocReadex: PDF &amp; Office Viewer is a completely free Android app to view PDF, Word, Excel, PowerPoint, CSV and more, scan documents with your camera, and create, merge, sign and convert PDFs. No ads, no account, works offline.">
-  <link rel="canonical" href="https://docreadex.github.io/site/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="DocReadex: PDF &amp; Office Viewer" />
-  <meta property="og:description" content="Completely free Android app to view PDF, Word, Excel, PowerPoint and CSV files, scan documents and create, merge, sign and convert PDFs. No ads, no account, works offline." />
-  <meta property="og:url" content="https://docreadex.github.io/site/" />
+  <meta name="description" content="DocReadex is a free Android app to open PDF, Word, Excel and PowerPoint files, scan paper into clean PDFs, and sign, merge and organise documents. Works offline. No ads, no account.">
+  <link rel="canonical" href="https://docreadex.github.io/site/">
+  <meta name="theme-color" content="#1F6FAF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DocReadex: PDF &amp; Office Viewer">
+  <meta property="og:description" content="Open, scan, sign and organise documents on your Android phone. Free, offline, no ads, no account.">
+  <meta property="og:url" content="https://docreadex.github.io/site/">
+  <meta name="google-site-verification" content="vkewEqTWUK9JxLk6dbS4RtBpXIPxMhBOA8iRLJOOLFE">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -18,7 +20,7 @@
     "alternateName": "DocReadex",
     "operatingSystem": "Android",
     "applicationCategory": "BusinessApplication",
-    "description": "Completely free Android app to view PDF, Word, Excel, PowerPoint and CSV files, scan documents with the camera, and create, merge, sign and convert PDFs. No ads, no account, works offline.",
+    "description": "Open PDF, Word, Excel and PowerPoint files, scan paper into clean PDFs, and sign, merge and organise documents on your Android phone. Free, offline, no ads, no account.",
     "url": "https://docreadex.github.io/site/",
     "downloadUrl": "https://play.google.com/store/apps/details?id=com.docreadex.viewer",
     "installUrl": "https://play.google.com/store/apps/details?id=com.docreadex.viewer",
@@ -27,295 +29,463 @@
   }
   </script>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f5; color: #333; }
-    header {
-      background: linear-gradient(135deg, #1a73e8, #0d47a1);
-      color: white; text-align: center; padding: 50px 20px 40px 20px;
+    /* The app's own palette: quiet grays and one blue. */
+    :root {
+      --bg: #FCFCFD;
+      --surface: #FFFFFF;
+      --soft: #F4F6F8;
+      --line: #E3E6EA;
+      --ink: #1F1F1F;
+      --muted: #5F6368;
+      --accent: #1F6FAF;
+      --accent-ink: #0D4C80;
+      --tint: #E6F1FA;
+      --radius: 16px;
     }
-    header h1 { font-size: 2.5em; margin-bottom: 12px; }
-    header p  { font-size: 1.15em; opacity: 0.9; max-width: 640px; margin: 0 auto 8px; }
-    /* Official Google Play badge: keep it unaltered (no recolouring or cropping). */
-    .play-badge { display: inline-block; margin-top: 10px; }
-    .play-badge img { display: block; width: 220px; height: auto; max-width: 100%; }
-    .play-badge:hover img, .play-badge:focus img { opacity: 0.92; }
-    section {
-      max-width: 880px; margin: 40px auto; background: white;
-      border-radius: 12px; padding: 36px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1B1D1F;
+        --surface: #23262A;
+        --soft: #2A2E33;
+        --line: #35393D;
+        --ink: #EAECEF;
+        --muted: #B8BDC2;
+        --accent: #8CC4F0;
+        --accent-ink: #BFE0F8;
+        --tint: #1E3A52;
+      }
     }
-    section h2 {
-      font-size: 1.6em; color: #1a73e8; margin-bottom: 16px;
-      border-bottom: 2px solid #e8f0fe; padding-bottom: 10px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font: 17px/1.6 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
-    section p { line-height: 1.8; margin-bottom: 12px; font-size: 1.05em; }
-    section p.note { font-size: 0.92em; color: #666; margin-top: 14px; }
-    .formats-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px; margin-top: 16px;
-    }
-    .format-card {
-      background: #e8f0fe; border-radius: 8px; padding: 12px 16px;
-      text-align: center; font-weight: 600; color: #1558b0; font-size: 0.9em;
-    }
-    .format-card small { display: block; font-weight: 400; color: #5f6368; font-size: 0.85em; margin-top: 2px; }
-    .tools-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 16px; margin-top: 16px;
-    }
-    .tool-card {
-      background: #f3e5f5; border-radius: 10px; padding: 20px;
-      border-left: 4px solid #7b1fa2;
-    }
-    .tool-card h3 { color: #7b1fa2; margin-bottom: 8px; font-size: 1.05em; }
-    .tool-card p  { font-size: 0.95em; color: #555; line-height: 1.6; margin: 0; }
-    .scan-card { background: #e0f2f1; border-left-color: #00897b; }
-    .scan-card h3 { color: #00695c; }
-    .view-card { background: #fff8e1; border-left-color: #f9a825; }
-    .view-card h3 { color: #8a5200; }
-    .features-list { list-style: none; padding: 0; margin-top: 10px; }
-    .features-list li {
-      padding: 10px 0; border-bottom: 1px solid #f0f0f0;
-      font-size: 1.05em; display: flex; align-items: flex-start; gap: 10px;
-    }
-    .features-list li:last-child { border-bottom: none; }
-    .check { color: #34a853; font-size: 1.2em; font-weight: bold; }
-    .privacy-box {
-      background: #f0faf4; border-left: 4px solid #34a853;
-      border-radius: 8px; padding: 20px; margin-top: 12px;
-    }
-    .privacy-box p { margin-bottom: 6px; }
-    .contact-link { color: #1a73e8; text-decoration: none; font-weight: 600; }
-    .contact-link:hover { text-decoration: underline; }
-    .legal-links { margin-top: 16px; }
-    .legal-links a { margin-right: 18px; }
-    footer { text-align: center; padding: 30px; color: #666; font-size: 0.9em; line-height: 1.8; }
-    footer a { color: #1a73e8; text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
-    @media (max-width: 600px) {
-      header h1 { font-size: 1.9em; }
-      section { margin: 24px 12px; padding: 24px 18px; }
-    }
-  </style>
+    a { color: var(--accent); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-	<meta name="google-site-verification" content="vkewEqTWUK9JxLk6dbS4RtBpXIPxMhBOA8iRLJOOLFE" />
+    /* Top bar */
+    .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; letter-spacing: -0.2px; }
+    .mark { width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; }
+    @media (prefers-color-scheme: dark) { .mark { color: #12324D; } }
+    .mark .icon { width: 20px; height: 20px; stroke-width: 2; }
+    .top nav { margin-left: auto; display: flex; gap: 22px; font-size: .95rem; }
+    .top nav a { color: var(--muted); text-decoration: none; }
+    .top nav a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+    .eyebrow { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--accent-ink); background: var(--tint); padding: 5px 12px; border-radius: 999px; margin-bottom: 20px; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -1px; font-weight: 800; margin-bottom: 20px; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 34em; margin-bottom: 28px; }
+    .play { display: inline-block; }
+    .play img { display: block; width: 200px; height: auto; }
+    .facts { margin-top: 18px; font-size: .92rem; color: var(--muted); }
+
+    /* A drawing of the app's home screen */
+    .phone { justify-self: center; width: 290px; border-radius: 40px; padding: 12px; background: #111; box-shadow: 0 30px 60px -20px rgba(20, 40, 60, .35); }
+    .screen { border-radius: 30px; overflow: hidden; background: var(--bg); height: 580px; display: flex; flex-direction: column; font-size: 12px; }
+    .s-bar { display: flex; justify-content: space-between; align-items: center; padding: 18px 18px 10px; }
+    .s-bar b { font-size: 17px; font-weight: 800; }
+    .s-bar .icon { width: 18px; height: 18px; color: var(--muted); }
+    .s-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px 12px 12px; text-align: center; }
+    .tile { width: 42px; height: 42px; border-radius: 12px; background: var(--tint); color: var(--accent); display: grid; place-items: center; margin: 0 auto 5px; }
+    .tile .icon { width: 21px; height: 21px; }
+    .s-quick span { font-size: 10px; font-weight: 600; color: var(--ink); }
+    .s-head { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12.5px; padding: 6px 16px; }
+    .s-head .icon { width: 15px; height: 15px; color: var(--accent); }
+    .s-head small { color: var(--muted); font-weight: 400; }
+    .s-cards { display: flex; gap: 8px; padding: 2px 16px 10px; }
+    .s-card { flex: none; width: 74px; border: 1px solid var(--line); background: var(--soft); border-radius: 12px; padding: 8px 6px 6px; text-align: center; font-size: 9.5px; font-weight: 600; }
+    .thumb { width: 30px; height: 38px; margin: 0 auto 6px; border-radius: 3px; background: var(--surface); border: 1px solid var(--line); position: relative; }
+    .thumb::after { content: ""; position: absolute; left: 5px; right: 5px; top: 8px; height: 14px; background: repeating-linear-gradient(var(--line) 0 2px, transparent 2px 5px); }
+    .s-row { display: flex; align-items: center; gap: 10px; padding: 7px 16px; border-bottom: 1px solid var(--line); }
+    .s-row .thumb { flex: none; margin: 0; width: 28px; height: 34px; }
+    .s-row div { flex: 1; min-width: 0; }
+    .s-row b { display: block; font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .s-row small { color: var(--muted); font-size: 9.5px; }
+    .s-nav { margin: auto 12px 14px; height: 52px; border-radius: 26px; background: var(--surface); border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-around; color: var(--muted); }
+    .s-nav .icon { width: 19px; height: 19px; }
+    .s-nav .on { color: var(--ink); background: var(--soft); border-radius: 18px; padding: 6px 12px; }
+    .s-scan { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; }
+
+    /* Sliding screenshots */
+    .shots-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .shots-head .intro { margin-bottom: 0; }
+    .shots-ctl { display: flex; gap: 8px; flex: none; }
+    .shots-ctl[hidden] { display: none; }
+    .shots-ctl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+    .shots-ctl button:hover { background: var(--soft); }
+    .shots-ctl button:focus-visible, .shots:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .shots { position: relative; list-style: none; display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; border-radius: 22px; }
+    .shots::-webkit-scrollbar { display: none; }
+    .shots li { flex: none; width: 255px; scroll-snap-align: start; }
+    .shots img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 22px; border: 1px solid var(--line); }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    section + section { border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.5px; line-height: 1.2; margin-bottom: 12px; }
+    .intro { color: var(--muted); max-width: 40em; margin-bottom: 36px; }
+
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pillar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .pillar .tile { margin: 0 0 18px; width: 48px; height: 48px; border-radius: 14px; }
+    .pillar .tile .icon { width: 24px; height: 24px; }
+    .pillar h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .pillar p { color: var(--muted); font-size: .98rem; }
+
+    .list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 40px; }
+    .item { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .item .icon { color: var(--accent); margin-top: 3px; }
+    .item b { display: block; font-weight: 600; }
+    .item span { color: var(--muted); font-size: .95rem; }
+
+    .formats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+    .formats span { background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .9rem; }
+    .note { color: var(--muted); font-size: .9rem; margin-top: 14px; }
+
+    .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .person { border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; }
+    .person h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .person p { color: var(--muted); font-size: .97rem; }
+
+    .privacy { background: var(--tint); border-radius: 24px; padding: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .privacy h2 { color: var(--accent-ink); }
+    .privacy p { color: var(--ink); opacity: .85; }
+    .privacy ul { list-style: none; display: grid; gap: 16px; }
+    .privacy li { display: flex; gap: 12px; }
+    .privacy li .icon { color: var(--accent-ink); margin-top: 2px; }
+    .links { margin-top: 18px; display: flex; gap: 20px; font-weight: 600; }
+
+    details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    summary::-webkit-details-marker { display: none; }
+    summary .icon { color: var(--muted); transition: transform .2s; }
+    details[open] summary .icon { transform: rotate(180deg); }
+    details p { color: var(--muted); margin-top: 10px; max-width: 46em; }
+
+    .cta { text-align: center; }
+    .cta .lead { margin: 0 auto 24px; }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 40px; color: var(--muted); font-size: .9rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer a { color: var(--muted); margin-right: 18px; text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 860px) {
+      .hero .wrap, .privacy { grid-template-columns: 1fr; }
+      .pillars, .people { grid-template-columns: 1fr; }
+      .list { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .privacy { padding: 32px 24px; }
+    }
+    @media (max-width: 560px) {
+      .top nav a:not(.keep) { display: none; }
+      .wrap { padding: 0 18px; }
+      .shots { gap: 14px; }
+      .shots li { width: 74%; }
+      .shots-head { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
 
-<!-- HERO -->
-<header>
-  <h1>DocReadex: PDF &amp; Office Viewer</h1>
-  <p>Free all-in-one Document Viewer, Scanner and PDF Tools for Android.</p>
-  <p>View any file. Scan documents. Create, merge, sign and convert PDFs. Completely free: no ads, no account, nothing to unlock.</p>
-  <a class="play-badge" href="https://play.google.com/store/apps/details?id=com.docreadex.viewer">
-    <img src="google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
-  </a>
+<!-- Line icons, drawn in the same weight as the app's -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol>
+  <symbol id="i-sign" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.5 5.9.6-4.5 4 1.3 5.9-5.3-3-5.3 3 1.3-5.9-4.5-4 5.9-.6z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><path d="M9 7h10v13H9z"/><path d="M5 4h10v3M5 4v13h4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.8-1.5 2-2 3-2s2.2.5 3 2M14 10h4M14 13h4"/></symbol>
+  <symbol id="i-compress" viewBox="0 0 24 24"><path d="M12 3v6M9 6l3 3 3-3M12 21v-6M9 18l3-3 3 3M5 12h14"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14h10v6H7z"/></symbol>
+  <symbol id="i-pages" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="7" rx="1.5"/><rect x="6" y="13.5" width="12" height="7" rx="1.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 6.5l2.6 1.5M17.2 16l2.6 1.5M4.2 17.5l2.6-1.5M17.2 8l2.6-1.5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5M12 8v4l3 2"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="mark"><svg class="icon"><use href="#i-doc"/></svg></span>DocReadex</a>
+    <nav aria-label="Main">
+      <a href="#screenshots">Screenshots</a>
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#questions">Questions</a>
+      <a class="keep" href="https://play.google.com/store/apps/details?id=com.docreadex.viewer">Get the app</a>
+    </nav>
+  </div>
 </header>
 
-<!-- ABOUT -->
-<section>
-  <h2>About DocReadex: PDF &amp; Office Viewer</h2>
-  <p>
-    DocReadex: PDF &amp; Office Viewer is a free Android app that lets you open, view, and manage documents
-    of all types - plus a document scanner and powerful PDF tools to scan, create,
-    merge, extract and convert PDFs right on your phone.
-  </p>
-  <p>
-    Most document viewer apps charge for basic features or show constant ads. DocReadex
-    was built to give everyone a clean, fast, and completely free experience.
-  </p>
-  <p>
-    DocReadex is developed by Shyam Dev, an individual developer.
-  </p>
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Free on Android</span>
+        <h1>Every document, sorted on your phone.</h1>
+        <p class="lead">Open PDFs and Office files, turn paper into clean scans, sign and share. DocReadex keeps it simple and keeps your files on your phone.</p>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.docreadex.viewer">
+          <img src="google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+        </a>
+        <p class="facts">Free &middot; Works offline &middot; No ads &middot; No account</p>
+      </div>
 
-  <h3 style="margin:20px 0 10px; color:#333;">Supported File Formats</h3>
-  <div class="formats-grid">
-    <div class="format-card">PDF</div>
-    <div class="format-card">Word<small>.docx</small></div>
-    <div class="format-card">Excel<small>.xlsx</small></div>
-    <div class="format-card">PowerPoint<small>.pptx</small></div>
-    <div class="format-card">CSV / TSV</div>
-    <div class="format-card">Images<small>JPG, PNG, WebP, GIF, BMP</small></div>
-    <div class="format-card">JSON</div>
-    <div class="format-card">YAML</div>
-    <div class="format-card">Markdown</div>
-    <div class="format-card">Text<small>TXT, LOG, XML and more</small></div>
-  </div>
-  <p class="note">
-    Older binary Word, Excel and PowerPoint files (.doc, .xls, .ppt) cannot be opened.
-    Save them as .docx, .xlsx or .pptx first.
-  </p>
-</section>
-
-<!-- SCANNER -->
-<section>
-  <h2>Document Scanner</h2>
-  <p>Turn your phone's camera into a document scanner. Everything happens on your phone - nothing is uploaded.</p>
-  <div class="tools-grid">
-    <div class="tool-card scan-card">
-      <h3>📷 Take a Picture</h3>
-      <p>Photograph a page with the built-in camera (flash and tap-to-focus included), or choose an existing photo from your gallery.</p>
-    </div>
-    <div class="tool-card scan-card">
-      <h3>✂️ Auto-Detect Page Edges</h3>
-      <p>DocReadex finds the edges of the page and straightens it. Drag the corners to fine-tune, or keep the whole photo.</p>
-    </div>
-    <div class="tool-card scan-card">
-      <h3>🎨 Clean Up the Scan</h3>
-      <p>Choose Original, Enhanced, Gray or Black &amp; White, adjust brightness and contrast, and rotate left or right.</p>
-    </div>
-    <div class="tool-card scan-card">
-      <h3>📄 Scan to PDF</h3>
-      <p>Scan as many pages as you need into one PDF, or save a single scan as a picture on your phone. You can add the date and time to each scan.</p>
-    </div>
-    <div class="tool-card scan-card">
-      <h3>🪪 ID Card</h3>
-      <p>Scan the front and back of an ID card and get both sides on one page.</p>
-    </div>
-    <div class="tool-card scan-card">
-      <h3>🔳 QR Codes and Barcodes</h3>
-      <p>Point the camera at a QR code or barcode to read it. Links are shown before anything opens.</p>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="s-bar"><b>DocReadex</b><svg class="icon"><use href="#i-search"/></svg></div>
+          <div class="s-quick">
+            <div><div class="tile"><svg class="icon"><use href="#i-folder"/></svg></div><span>Open file</span></div>
+            <div><div class="tile"><svg class="icon"><use href="#i-doc"/></svg></div><span>PDF tools</span></div>
+            <div><div class="tile"><svg class="icon"><use href="#i-id"/></svg></div><span>ID card</span></div>
+            <div><div class="tile"><svg class="icon"><use href="#i-sign"/></svg></div><span>Sign PDF</span></div>
+          </div>
+          <div class="s-head"><svg class="icon"><use href="#i-star"/></svg>Starred <small>3</small></div>
+          <div class="s-cards">
+            <div class="s-card"><div class="thumb"></div>Offer letter.pdf</div>
+            <div class="s-card"><div class="thumb"></div>Invoice March.pdf</div>
+            <div class="s-card"><div class="thumb"></div>Notes.docx</div>
+          </div>
+          <div class="s-head"><svg class="icon"><use href="#i-history"/></svg>Recent files</div>
+          <div class="s-row"><div class="thumb"></div><div><b>Science homework.pdf</b><small>PDF &middot; 1.2 MB &middot; Today</small></div></div>
+          <div class="s-row"><div class="thumb"></div><div><b>Quarterly report.xlsx</b><small>Excel &middot; 86 KB &middot; Yesterday</small></div></div>
+          <div class="s-row"><div class="thumb"></div><div><b>Rent agreement.pdf</b><small>PDF &middot; 640 KB &middot; 3 days ago</small></div></div>
+          <div class="s-nav">
+            <span class="on"><svg class="icon"><use href="#i-home"/></svg></span>
+            <svg class="icon"><use href="#i-folder"/></svg>
+            <span class="s-scan"><svg class="icon"><use href="#i-scan"/></svg></span>
+            <svg class="icon"><use href="#i-grid"/></svg>
+            <svg class="icon"><use href="#i-gear"/></svg>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- PDF TOOLS -->
-<section>
-  <h2>PDF Tools</h2>
-  <p>Built-in PDF tools - no separate app needed. PDFs you create are saved in the Download/DocReadex folder on your phone.</p>
-  <div class="tools-grid">
-    <div class="tool-card">
-      <h3>🖼 Images to PDF</h3>
-      <p>Convert photos from your gallery or camera into a PDF. Choose page size (A4, A3, Letter), portrait or landscape, and fit or fill. Drag to reorder pages, and crop or clean up each picture before you save.</p>
+  <section id="screenshots">
+    <div class="wrap">
+      <div class="shots-head">
+        <div>
+          <h2>See it in action</h2>
+          <p class="intro">Real screens from the app. Swipe to look around.</p>
+        </div>
+        <div class="shots-ctl" hidden>
+          <button type="button" id="shots-play" aria-label="Pause slideshow"><svg class="icon"><use href="#i-pause"/></svg></button>
+          <button type="button" id="shots-prev" aria-label="Previous screenshot"><svg class="icon"><use href="#i-left"/></svg></button>
+          <button type="button" id="shots-next" aria-label="Next screenshot"><svg class="icon"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <ul class="shots" id="shots" tabindex="0" aria-label="App screenshots">
+        <li><img src="screenshots/01-home.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="DocReadex home screen with quick tools, starred files and recent files"></li>
+        <li><img src="screenshots/02-edit-pdf.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="PDF editor with its six actions: add image, sign, watermark, pages, compress and password"></li>
+        <li><img src="screenshots/03-tools.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Tools screen with scan, convert and edit tools in groups"></li>
+        <li><img src="screenshots/04-files.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Files screen listing folders, PDF, Word, PowerPoint, Excel, CSV and other files"></li>
+        <li><img src="screenshots/05-images-to-pdf.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Four pictures arranged as pages, ready to become one PDF"></li>
+        <li><img src="screenshots/06-settings.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Settings for theme, icons and PDF page size"></li>
+        <li><img src="screenshots/07-dark-mode.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Home screen in dark mode"></li>
+        <li><img src="screenshots/08-tools-list.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Tools shown as a list, each with a short explanation"></li>
+        <li><img src="screenshots/09-signatures.jpg" width="1080" height="1920" loading="lazy" decoding="async" alt="Settings showing saved signatures and where files are saved"></li>
+      </ul>
     </div>
-    <div class="tool-card">
-      <h3>🔗 Merge PDFs</h3>
-      <p>Combine two or more PDF files into a single document. Pick PDFs from your device, put them in the order you want, give the file a name, and merge with one tap.</p>
-    </div>
-    <div class="tool-card">
-      <h3>✂️ Extract PDF Pages</h3>
-      <p>Open a PDF and see every page as a thumbnail. Tap the pages you want, use Select all, or type a range like 1-3, 5, 8-10. Save them as a new PDF.</p>
-    </div>
-    <div class="tool-card">
-      <h3>📑 Convert to PDF</h3>
-      <p>Turn Word, Excel, PowerPoint, CSV, text, JSON and Markdown files into PDF. Open the file, choose Convert to PDF in the menu, then save or share it with Android's Save as PDF.</p>
-    </div>
-    <div class="tool-card">
-      <h3>✍️ Sign PDFs</h3>
-      <p>Draw your signature, or take it from a picture, and place it on any page. Save up to five signatures to reuse.</p>
-    </div>
-    <div class="tool-card">
-      <h3>🗂 Manage Pages</h3>
-      <p>Reorder, rotate or delete the pages of a PDF.</p>
-    </div>
-    <div class="tool-card">
-      <h3>💧 Watermark</h3>
-      <p>Stamp your own text on every page of a PDF.</p>
-    </div>
-    <div class="tool-card">
-      <h3>🔒 Password</h3>
-      <p>Lock a PDF with a password so only people you tell can open it.</p>
-    </div>
-    <div class="tool-card">
-      <h3>🗜 Compress</h3>
-      <p>Make a PDF smaller so it is easier to send.</p>
-    </div>
-    <div class="tool-card">
-      <h3>🔤 Extract Text</h3>
-      <p>Copy the words from a scanned page or picture. Text recognition runs on your phone.</p>
-    </div>
-    <div class="tool-card">
-      <h3>🖼 PDF to Images and Collage</h3>
-      <p>Save each page of a PDF as a picture, or put several pictures on one page.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- VIEWERS -->
-<section>
-  <h2>Powerful Viewers</h2>
-  <p>Each file type opens in a viewer made for it.</p>
-  <div class="tools-grid">
-    <div class="tool-card view-card">
-      <h3>📕 PDF</h3>
-      <p>Smooth scrolling, pinch-to-zoom and a page counter.</p>
+  <section id="features">
+    <div class="wrap">
+      <h2>Three things, done well</h2>
+      <p class="intro">Most people need the same few things from a document app. DocReadex does those without menus full of upgrades.</p>
+      <div class="pillars">
+        <div class="pillar">
+          <div class="tile"><svg class="icon"><use href="#i-doc"/></svg></div>
+          <h3>Open anything</h3>
+          <p>PDFs, Word, Excel, PowerPoint, CSV, pictures and text files open right in the app. No Office needed, and password PDFs work too.</p>
+        </div>
+        <div class="pillar">
+          <div class="tile"><svg class="icon"><use href="#i-scan"/></svg></div>
+          <h3>Scan paper</h3>
+          <p>Point the camera at a page. DocReadex finds the edges, flattens it and cleans it up. Keep it as a picture or make a PDF of many pages.</p>
+        </div>
+        <div class="pillar">
+          <div class="tile"><svg class="icon"><use href="#i-sign"/></svg></div>
+          <h3>Finish the job</h3>
+          <p>Sign, merge, compress or lock a PDF, then share it. Every change is saved as a new copy, so your original stays as it was.</p>
+        </div>
+      </div>
     </div>
-    <div class="tool-card view-card">
-      <h3>📝 Word, 📊 Excel, 📽 PowerPoint</h3>
-      <p>Open .docx, .xlsx and .pptx files without Microsoft Office, with zoom. Excel workbooks have sheet navigation.</p>
-    </div>
-    <div class="tool-card view-card">
-      <h3>🗒 CSV / TSV</h3>
-      <p>A spreadsheet-style table with a sticky header, row numbers, search, pinch-to-zoom, and cell selection with copy.</p>
-    </div>
-    <div class="tool-card view-card">
-      <h3>{ } JSON, YAML, Markdown, Text</h3>
-      <p>Colour-highlighted JSON and YAML, rendered Markdown, and plain text - all with zoom.</p>
-    </div>
-    <div class="tool-card view-card">
-      <h3>🖼 Images</h3>
-      <p>Open JPG, PNG, WebP, GIF and BMP pictures with pinch-to-zoom and pan.</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- FEATURES -->
-<section>
-  <h2>Key Features</h2>
-  <ul class="features-list">
-    <li><span class="check">✔</span> Smooth PDF viewing with scroll and zoom</li>
-    <li><span class="check">✔</span> View Word, Excel, PowerPoint and CSV without Microsoft Office</li>
-    <li><span class="check">✔</span> Document scanner: camera, automatic page-edge detection, straightening and filters</li>
-    <li><span class="check">✔</span> Scan to PDF: take pictures of pages and make a PDF</li>
-    <li><span class="check">✔</span> Convert images to PDF (A4 / A3 / Letter, portrait/landscape)</li>
-    <li><span class="check">✔</span> Merge multiple PDFs into one file</li>
-    <li><span class="check">✔</span> Extract the pages you pick from a PDF into a new PDF</li>
-    <li><span class="check">✔</span> Convert Word, Excel, PowerPoint, CSV, text, JSON and Markdown to PDF</li>
-    <li><span class="check">✔</span> Sign PDFs and save up to five signatures</li>
-    <li><span class="check">✔</span> Watermark, password-protect, compress and reorder PDF pages</li>
-    <li><span class="check">✔</span> Copy text from scans and pictures</li>
-    <li><span class="check">✔</span> ID card scanner and QR code / barcode reader</li>
-    <li><span class="check">✔</span> Search inside CSV files and copy cells</li>
-    <li><span class="check">✔</span> Image viewer with pinch-to-zoom (JPG, PNG, WebP, GIF, BMP)</li>
-    <li><span class="check">✔</span> Share documents directly from the app</li>
-    <li><span class="check">✔</span> Recent files - quickly reopen documents</li>
-    <li><span class="check">✔</span> Open files from other apps (Open with / Share to DocReadex)</li>
-    <li><span class="check">✔</span> Light, dark or system theme</li>
-    <li><span class="check">✔</span> File information: size, type and folder</li>
-    <li><span class="check">✔</span> Clean, simple interface - no clutter</li>
-    <li><span class="check">✔</span> Works fully offline - no internet required</li>
-    <li><span class="check">✔</span> Completely free - every tool included, no ads, no subscriptions, no in-app purchases</li>
-    <li><span class="check">✔</span> No account and no sign-in</li>
-  </ul>
-</section>
+  <section>
+    <div class="wrap">
+      <h2>Everything in the app</h2>
+      <p class="intro">All of it is included. Nothing is locked, and nothing needs the internet.</p>
+      <div class="list">
+        <div class="item"><svg class="icon"><use href="#i-camera"/></svg><div><b>Document scanner</b><span>Auto page edges, even on curled pages. Original, enhanced, gray or black and white.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-id"/></svg><div><b>ID card</b><span>Front and back on one page, ready to print or send.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-sign"/></svg><div><b>Sign PDFs</b><span>Draw a signature or take it from a photo. Keep up to five.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-image"/></svg><div><b>Pictures to PDF</b><span>A4, A3 or Letter, any order, cropped and cleaned first.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-merge"/></svg><div><b>Merge and extract</b><span>Join PDFs into one, or keep only the pages you need.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-pages"/></svg><div><b>Manage pages</b><span>Reorder, turn or remove pages.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-lock"/></svg><div><b>Password and watermark</b><span>Lock a PDF, or put your name across its pages.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-compress"/></svg><div><b>Compress</b><span>Make a PDF small enough to email or upload.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-text"/></svg><div><b>Copy text from a page</b><span>Read the words in a scan or photo, right on the phone.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-qr"/></svg><div><b>QR and barcodes</b><span>See what a code says before anything opens.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-folder"/></svg><div><b>Files and folders</b><span>One DocReadex folder. Make folders, rename, move, search.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-star"/></svg><div><b>Starred and recent</b><span>The files you use most are waiting on the home screen.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-print"/></svg><div><b>Print and Save As</b><span>Print any file, or save a copy anywhere. The copy opens, ready to rename.</span></div></div>
+        <div class="item"><svg class="icon"><use href="#i-drop"/></svg><div><b>Light or dark</b><span>Follows your phone, or pick one. Choose glossy or soft icons.</span></div></div>
+      </div>
 
-<!-- PRIVACY -->
-<section id="privacy-policy">
-  <h2>Privacy</h2>
-  <div class="privacy-box">
-    <p>DocReadex does <strong>not</strong> collect, store, or share any personal data.</p>
-    <p>✔ No account required</p>
-    <p>✔ No internet permission: the app cannot go online</p>
-    <p>✔ All files stay on your device. A file leaves it only when you tap Share and choose another app</p>
-    <p>✔ No analytics, no tracking, no ads</p>
-    <p>✔ Camera permission is used only when you scan a document, an ID card or a QR code, or take a photo for a PDF - photos are never uploaded</p>
-    <p>✔ Text recognition and QR scanning use Google ML Kit, which runs on your phone</p>
-    <p>✔ Photos are picked with Android's own photo picker - no gallery permission is requested</p>
-    <p>✔ No storage permission on Android 10 and newer - files open through Android's file picker</p>
-  </div>
-  <p class="legal-links">
-    <a class="contact-link" href="privacy.html">Read the full Privacy Policy</a>
-    <a class="contact-link" href="terms.html">Terms of Use</a>
-  </p>
-  <p style="margin-top:8px;">
-    Questions? Contact: <a class="contact-link" href="mailto:docreadex@gmail.com">docreadex@gmail.com</a>
-  </p>
-</section>
+      <div class="formats" aria-label="File types">
+        <span>PDF</span><span>Word .docx</span><span>Excel .xlsx</span><span>PowerPoint .pptx</span><span>CSV and TSV</span><span>JPG, PNG, WebP, HEIC</span><span>Text</span><span>Markdown</span><span>JSON</span><span>YAML</span>
+      </div>
+      <p class="note">Older .doc, .xls and .ppt files can't be opened. Save them in the newer format first.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Made for everyday paperwork</h2>
+      <p class="intro">Easy enough to hand to anyone, and complete enough for work.</p>
+      <div class="people">
+        <div class="person"><h3>At school</h3><p>Scan homework and notes into one PDF, and read worksheets the teacher sends.</p></div>
+        <div class="person"><h3>At the office</h3><p>Open reports and slides on the go, sign an agreement and send it back in minutes.</p></div>
+        <div class="person"><h3>In a small business</h3><p>Keep invoices, receipts and ID copies in folders, shrink them and share them with customers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <div class="privacy">
+        <div>
+          <h2>Your files stay with you</h2>
+          <p>DocReadex has no internet permission, so it can't send your documents anywhere. A file leaves your phone only when you share it yourself.</p>
+          <p class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></p>
+        </div>
+        <ul>
+          <li><svg class="icon"><use href="#i-phone"/></svg><span>Everything happens on your phone, text reading and QR codes too.</span></li>
+          <li><svg class="icon"><use href="#i-camera"/></svg><span>The camera is the only permission, used only when you scan.</span></li>
+          <li><svg class="icon"><use href="#i-image"/></svg><span>Photos come through Android's own picker. No access to your gallery.</span></li>
+          <li><svg class="icon"><use href="#i-user"/></svg><span>No account, no tracking, no ads.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="questions">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details>
+        <summary>Is it really free?<svg class="icon"><use href="#i-down"/></svg></summary>
+        <p>Yes. Every tool is included. There are no ads, subscriptions or in-app purchases.</p>
+      </details>
+      <details>
+        <summary>Does it need the internet?<svg class="icon"><use href="#i-down"/></svg></summary>
+        <p>No. It works the same in airplane mode.</p>
+      </details>
+      <details>
+        <summary>Where are my scans and PDFs saved?<svg class="icon"><use href="#i-down"/></svg></summary>
+        <p>In the DocReadex folder inside your phone's Download folder. You'll find them in the app's Files tab and in any file manager. Uninstalling the app doesn't delete them.</p>
+      </details>
+      <details>
+        <summary>Will editing a PDF change my original?<svg class="icon"><use href="#i-down"/></svg></summary>
+        <p>No. Signing, compressing, locking and the other tools save a new PDF. Only Rename, Move and Delete change the file itself.</p>
+      </details>
+      <details>
+        <summary>Can I open a file someone sent me on WhatsApp or email?<svg class="icon"><use href="#i-down"/></svg></summary>
+        <p>Yes. Choose Open with or Share, then DocReadex. You can keep it in DocReadex with Save to Files.</p>
+      </details>
+      <details>
+        <summary>Who makes DocReadex?<svg class="icon"><use href="#i-down"/></svg></summary>
+        <p>Shyam Dev, an independent developer. Ideas and problems are welcome at <a href="mailto:docreadex@gmail.com">docreadex@gmail.com</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Try it on your next document</h2>
+      <p class="lead">Free on Google Play for Android phones.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=com.docreadex.viewer">
+        <img src="google-play-badge.png" width="646" height="250" alt="Get it on Google Play">
+      </a>
+    </div>
+  </section>
+</main>
 
 <footer>
-  <a href="https://play.google.com/store/apps/details?id=com.docreadex.viewer">Google Play</a> &middot; <a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms of Use</a> &middot; <a href="mailto:docreadex@gmail.com">Contact</a><br>
-  &copy; 2025&ndash;2026 Shyam Dev (DocReadex) &middot; All rights reserved.
+  <div class="wrap">
+    <div>
+      <a href="https://play.google.com/store/apps/details?id=com.docreadex.viewer">Google Play</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="mailto:docreadex@gmail.com">Contact</a>
+    </div>
+    <div>&copy; 2025&ndash;2026 Shyam Dev (DocReadex)</div>
+  </div>
 </footer>
+
+<script>
+  // Screenshot slider: moves by itself until the visitor takes over.
+  // Without JavaScript the row can still be swiped.
+  (function () {
+    var row = document.getElementById('shots');
+    var play = document.getElementById('shots-play');
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var timer = null, hover = false, visible = false;
+
+    function go(dir) {
+      var step = row.children[1].offsetLeft - row.children[0].offsetLeft;
+      var max = row.scrollWidth - row.clientWidth;
+      var left = row.scrollLeft + dir * step;
+      if (dir > 0 && row.scrollLeft >= max - 4) left = 0;
+      if (dir < 0 && row.scrollLeft <= 4) left = max;
+      row.scrollTo({ left: left, behavior: calm ? 'auto' : 'smooth' });
+    }
+    function setPlaying(on) {
+      clearInterval(timer);
+      timer = on ? setInterval(function () { if (visible && !hover && !document.hidden) go(1); }, 3500) : null;
+      play.setAttribute('aria-label', on ? 'Pause slideshow' : 'Play slideshow');
+      play.querySelector('use').setAttribute('href', on ? '#i-pause' : '#i-play');
+    }
+    function stop() { if (timer) setPlaying(false); }
+
+    play.onclick = function () { setPlaying(!timer); };
+    document.getElementById('shots-prev').onclick = function () { stop(); go(-1); };
+    document.getElementById('shots-next').onclick = function () { stop(); go(1); };
+    row.addEventListener('mouseenter', function () { hover = true; });
+    row.addEventListener('mouseleave', function () { hover = false; });
+    ['pointerdown', 'wheel', 'keydown'].forEach(function (e) { row.addEventListener(e, stop, { passive: true }); });
+    new IntersectionObserver(function (seen) { visible = seen[0].isIntersecting; }, { threshold: .3 }).observe(row);
+
+    document.querySelector('.shots-ctl').hidden = false;
+    setPlaying(!calm);
+  })();
+</script>
 
 </body>
 </html>
